@@ -422,12 +422,12 @@ const Registrations = () => {
     if (newStatus === "approved") {
       const result = await Swal.fire({
         title: "Approve Lab Registration?",
-        text: `Are you sure you want to approve "${labName || 'this lab'}"? The lab partner will be allowed to log in and 100 welcome bonus points will be credited to their wallet.`,
+        text: `Are you sure you want to approve "${labName || 'this lab'}"? The lab partner will be allowed to log in and complete their profile.`,
         icon: "question",
         showCancelButton: true,
         confirmButtonColor: "#10b981",
         cancelButtonColor: "#64748b",
-        confirmButtonText: "Yes, Approve & Unlock Bonus",
+        confirmButtonText: "Yes, Approve Lab",
       });
       if (!result.isConfirmed) return;
 

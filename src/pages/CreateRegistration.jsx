@@ -15,6 +15,7 @@ import {
 } from "react-icons/md";
 import ModernSelect from "../components/ui/ModernSelect";
 import MapPicker from "../components/ui/MapPicker";
+import PaymentQrField from "../components/ui/PaymentQrField";
 
 const CERT_OPTIONS = [
   "NABL",
@@ -62,6 +63,7 @@ const CreateRegistration = () => {
     closeTime: "",
     weeklyOff: "",
     upiId: "",
+    paymentQr: null,
     bankName: "",
     accountNumber: "",
     ifscCode: "",
@@ -309,6 +311,7 @@ const CreateRegistration = () => {
 
       if (formData.labLogo) data.append("labLogo", formData.labLogo);
       if (formData.labBanner) data.append("labBanner", formData.labBanner);
+      if (formData.paymentQr) data.append("paymentQr", formData.paymentQr);
       if (formData.isGstRegistered && formData.gstCertificate) {
         data.append("gstCertificate", formData.gstCertificate);
         data.append("gstDoc", formData.gstCertificate);
@@ -1227,6 +1230,11 @@ const CreateRegistration = () => {
                 style={inputStyle}
               />
             </div>
+            <PaymentQrField
+              file={formData.paymentQr}
+              onChange={(file) => setFormData((prev) => ({ ...prev, paymentQr: file }))}
+              onRemove={() => setFormData((prev) => ({ ...prev, paymentQr: null }))}
+            />
           </div>
         </div>
 

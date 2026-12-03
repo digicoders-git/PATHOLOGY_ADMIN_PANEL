@@ -15,6 +15,7 @@ import {
 } from "react-icons/md";
 import ModernSelect from "../components/ui/ModernSelect";
 import Loader from "./ui/Loader";
+import PaymentQrField from "../components/ui/PaymentQrField";
 
 const CERT_OPTIONS = [
   "NABL",
@@ -166,6 +167,7 @@ const EditRegistration = () => {
     closeTime: "",
     weeklyOff: "",
     upiId: "",
+    paymentQr: null,
     bankName: "",
     accountNumber: "",
     ifscCode: "",
@@ -188,6 +190,7 @@ const EditRegistration = () => {
     pathologyDocs: null,
     cmoCertificate: null,
     gstCertificate: null,
+    paymentQr: null,
     certifications: [],
   });
 
@@ -316,6 +319,7 @@ const EditRegistration = () => {
             pathologyDocs: reg.pathologyDocs,
             cmoCertificate: reg.cmoCertificate,
             gstCertificate: reg.gstCertificate || reg.gstDoc || null,
+            paymentQr: reg.paymentQr || null,
             certifications: reg.Certification || [],
           });
         }
@@ -498,6 +502,11 @@ const EditRegistration = () => {
         data.append("labLogo", formData.labLogo);
       if (formData.labBanner instanceof File)
         data.append("labBanner", formData.labBanner);
+      if (formData.paymentQr instanceof File) {
+        data.append("paymentQr", formData.paymentQr);
+      } else if (existingFiles.paymentQr === "") {
+        data.append("paymentQr", "");
+      }
       if (formData.isGstRegistered && formData.gstCertificate instanceof File) {
         data.append("gstCertificate", formData.gstCertificate);
         data.append("gstDoc", formData.gstCertificate);
@@ -1269,6 +1278,71 @@ const EditRegistration = () => {
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Payment Details */}
+        <div
+          className={groupStyle}
+          style={{
+            backgroundColor: colors.background,
+            borderColor: colors.accent + "20",
+          }}
+        >
+          <h2 className="text-xs font-black uppercase mb-4 border-b pb-2 opacity-80">
+            Digital Payment Info
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className={labelStyle}>UPI ID</label>
+              <input
+                type="text"
+                name="upiId"
+                value={formData.upiId}
+                onChange={handleChange}
+                style={inputStyle}
+                placeholder="labname@upi"
+              />
+            </div>
+            <div>
+              <label className={labelStyle}>Bank Name</label>
+              <input
+                type="text"
+                name="bankName"
+                value={formData.bankName}
+                onChange={handleChange}
+                style={inputStyle}
+              />
+            </div>
+            <div>
+              <label className={labelStyle}>Account Number</label>
+              <input
+                type="text"
+                name="accountNumber"
+                value={formData.accountNumber}
+                onChange={handleChange}
+                style={inputStyle}
+              />
+            </div>
+            <div>
+              <label className={labelStyle}>IFSC Code</label>
+              <input
+                type="text"
+                name="ifscCode"
+                value={formData.ifscCode}
+                onChange={handleChange}
+                style={inputStyle}
+              />
+            </div>
+            <PaymentQrField
+              file={formData.paymentQr}
+              existingUrl={existingFiles.paymentQr || ""}
+              onChange={(file) => setFormData((prev) => ({ ...prev, paymentQr: file }))}
+              onRemove={() => {
+                setFormData((prev) => ({ ...prev, paymentQr: null }));
+                setExistingFiles((prev) => ({ ...prev, paymentQr: "" }));
+              }}
+            />
           </div>
         </div>
 

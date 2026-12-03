@@ -22,12 +22,12 @@ const RegistrationDetails = () => {
     if (newStatus === "approved") {
       const result = await Swal.fire({
         title: "Approve Lab Registration?",
-        text: `Are you sure you want to approve "${data.labName}"? The partner will be allowed to log in and 100 welcome bonus points will be credited to their wallet.`,
+        text: `Are you sure you want to approve "${data.labName}"? The lab partner will be allowed to log in and complete their profile.`,
         icon: "question",
         showCancelButton: true,
         confirmButtonColor: "#10b981",
         cancelButtonColor: "#64748b",
-        confirmButtonText: "Yes, Approve & Unlock Bonus",
+        confirmButtonText: "Yes, Approve Lab",
       });
       if (!result.isConfirmed) return;
 
@@ -506,6 +506,35 @@ const RegistrationDetails = () => {
                 <InfoItem label="IFSC Code" value={data.ifscCode || "N/A"} />
                 <InfoItem label="UPI ID" value={data.upiId || "N/A"} />
               </div>
+              {data.paymentQr && (
+                <div className="p-3 rounded-lg border border-black/10 bg-black/[0.02] flex items-center gap-4">
+                  <a
+                    href={data.paymentQr}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-20 h-20 rounded border border-black/15 bg-white p-1 shrink-0 overflow-hidden block"
+                  >
+                    <img
+                      src={data.paymentQr}
+                      alt="Lab Payment QR"
+                      className="w-full h-full object-contain"
+                    />
+                  </a>
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-black uppercase tracking-wider opacity-60 block">
+                      Patient Payment QR Code
+                    </span>
+                    <a
+                      href={data.paymentQr}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs font-bold text-blue-600 underline inline-block"
+                    >
+                      Open Full QR Image
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Wallet & Points Management Card */}
